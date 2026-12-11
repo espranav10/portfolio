@@ -215,6 +215,15 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
     footer.appendChild(liveLink);
   }
 
+  if (project.adminUrl) {
+    const adminLink = createEl("a", "button button--admin button--sm", "Admin ↗");
+    adminLink.href = project.adminUrl;
+    adminLink.target = "_blank";
+    adminLink.rel = "noopener noreferrer";
+    adminLink.setAttribute("aria-label", `Open admin dashboard for ${project.title}`);
+    footer.appendChild(adminLink);
+  }
+
   const repoLabel = project.visibility === "public" ? "GitHub ↗" : "Repo (Private) ↗";
   const repoLink = createEl("a", "button button--ghost button--sm", repoLabel);
   repoLink.href = project.repoUrl;
@@ -292,6 +301,13 @@ function openProjectDialog(project) {
     liveBtn.target = "_blank";
     liveBtn.rel = "noopener noreferrer";
     els.dialogFooter.appendChild(liveBtn);
+  }
+  if (project.adminUrl) {
+    const adminBtn = createEl("a", "button button--admin", "Open Admin Dashboard ↗");
+    adminBtn.href = project.adminUrl;
+    adminBtn.target = "_blank";
+    adminBtn.rel = "noopener noreferrer";
+    els.dialogFooter.appendChild(adminBtn);
   }
   if (project.secondaryLiveUrl) {
     const altBtn = createEl("a", "button button--secondary", "Vercel Mirror ↗");

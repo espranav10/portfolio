@@ -382,6 +382,17 @@ a {
   }
 }
 
+.button--admin {
+  color: light-dark(#be185d, #f472b6);
+  background: color-mix(in srgb, light-dark(#be185d, #f472b6) 10%, transparent);
+  border-color: color-mix(in srgb, light-dark(#be185d, #f472b6) 35%, transparent);
+
+  &:hover {
+    background: color-mix(in srgb, light-dark(#be185d, #f472b6) 18%, transparent);
+    border-color: light-dark(#be185d, #f472b6);
+  }
+}
+
 .button--sm {
   padding: 0.4rem 0.68rem;
   font-size: 0.8rem;
