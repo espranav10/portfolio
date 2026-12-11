@@ -93,11 +93,11 @@ export const PROJECTS = [
   {
     id: "car-menu",
     title: "Aura Drive — Car Fleet Menu",
-    subtitle: "Interactive Vehicle Catalog & Trip Estimator",
+    subtitle: "Vehicle Catalog, Trip Estimator & Admin",
     category: "booking",
     categoryLabel: "Rentals & Booking",
     featured: false,
-    hasAdmin: false,
+    hasAdmin: true,
     updatedAt: "Nov 21, 2026",
     repoName: "Car-Menu",
     repoUrl: "https://github.com/espranav10/Car-Menu",
@@ -108,9 +108,10 @@ export const PROJECTS = [
     accent: "cyan",
     previewType: "estimator",
     summary:
-      "Interactive vehicle selection menu with transmission, fuel, and category filtering, trip cost estimation, and WhatsApp booking handoff.",
+      "Interactive vehicle selection menu with transmission, fuel, and category filtering, trip cost estimation, WhatsApp booking handoff, and an admin dashboard for managing fleet listings.",
     whatIBuilt: [
       "Created multi-criteria fleet filtering (transmission, fuel type, vehicle category) and a trip cost estimator.",
+      "Built an admin dashboard to manage vehicles, pricing, and availability in Supabase.",
       "Connected React 19 frontend to Supabase fleet tables with Motion animations and WhatsApp reservation links.",
     ],
     stack: ["React 19", "Vite 8", "TypeScript", "Tailwind CSS v4", "Supabase", "@google/genai", "Express", "Motion"],

@@ -6,7 +6,7 @@ const PREVIEW_LABELS = {
   "qr-menu": "QR Table Order · /admin",
   orders: "Delivery & Kitchen POS",
   fleet: "Self-Drive · COK / CCJ",
-  estimator: "Fleet Filter · Trip Cost",
+  estimator: "Fleet · Estimator · Admin",
   wellness: "Rituals · WhatsApp Book",
   restaurant: "Menu · Location Showcase",
   calendar: "Date-Aware Slot Booking",
