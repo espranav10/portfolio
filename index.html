@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <title>Pranav ES — Full-Stack Developer &amp; AI Product Builder</title>
+  <meta name="description" content="Portfolio of Pranav ES (espranav10): full-stack web apps, AI grading and guide platforms, QR restaurant ordering systems, and local business booking engines deployed on Netlify and Vercel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Pranav ES home">
+        <span class="brand-mark" aria-hidden="true">PE</span>
+        <span class="brand-text">
+          <strong>Pranav ES</strong>
+          <span>@espranav10</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#featured">Highlights</a>
+        <a href="#projects">All Builds</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          <span class="theme-icon theme-icon--to-dark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon--to-light" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="visually-hidden theme-label-to-dark">Switch to dark theme</span>
+          <span class="visually-hidden theme-label-to-light">Switch to light theme</span>
+        </button>
+
+        <a class="button button--ghost" href="https://github.com/espranav10" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Shipping from Kerala, India · Netlify &amp; GitHub Portfolio
+          </p>
+          <h1>Building <em>practical web apps</em>, AI tools, and local commerce systems.</h1>
+          <p class="hero-lead">
+            I'm <strong>Pranav ES</strong> (<code>espranav10</code>). Across 8 shipped and contributed applications—from AI-assisted exam grading to QR table ordering, fleet rentals, real estate listings, WhatsApp booking engines, and a biodiversity QR field guide—I turn real workflows into fast software.
+          </p>
+          <div class="hero-cta">
+            <a class="button button--primary" href="#projects">Explore 8 Builds</a>
+            <a class="button button--secondary" href="https://github.com/espranav10/Interactive-Restaurant-Website-QR-TableOrdering" target="_blank" rel="noopener noreferrer">
+              Featured Public Repo ↗
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Developer summary">
+          <div class="profile-head">
+            <div class="avatar-frame">
+              <img
+                src="https://avatars.githubusercontent.com/u/223440466?v=4"
+                alt="Pranav ES GitHub avatar"
+                width="72"
+                height="72"
+                loading="eager"
+                onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+              >
+              <span class="avatar-fallback" hidden aria-hidden="true">PE</span>
+            </div>
+            <div>
+              <h2>Pranav ES</h2>
+              <p class="profile-handle">GitHub: <code>@espranav10</code> · Netlify: <code>espranav-computer</code></p>
+            </div>
+          </div>
+
+          <dl class="metric-grid">
+            <div class="metric-item">
+              <dt>Built Projects</dt>
+              <dd>8</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Live Deployments</dt>
+              <dd>8</dd>
+            </div>
+            <div class="metric-item">
+              <dt>GitHub Repos</dt>
+              <dd>14</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Primary Stack</dt>
+              <dd>TS · React · Next</dd>
+            </div>
+          </dl>
+
+          <div class="profile-domains">
+            <span class="domain-chip">AI &amp; EdTech</span>
+            <span class="domain-chip">Restaurant QR &amp; POS</span>
+            <span class="domain-chip">Fleet &amp; Bookings</span>
+            <span class="domain-chip">Supabase &amp; Neon</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Flagship Work</p>
+            <h2>Four builds that show the range</h2>
+          </div>
+          <p class="section-desc">
+            A cross-section of AI-powered tooling, multi-tenant restaurant ordering, and production service apps pulled directly from my GitHub and Netlify workspace.
+          </p>
+        </div>
+
+        <div id="featured-grid" class="featured-grid"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Complete Archive</p>
+            <h2>Everything I made</h2>
+          </div>
+          <p class="section-desc">
+            Filter by category, deployment status, or search across frameworks, features, and domains. Click any project to inspect its architecture and links.
+          </p>
+        </div>
+
+        <div class="controls-bar" role="region" aria-label="Project filters">
+          <div class="filter-group" id="category-filters" role="group" aria-label="Filter by category"></div>
+
+          <div class="controls-right">
+            <label class="search-field">
+              <span class="visually-hidden">Search projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="search"
+                id="project-search"
+                placeholder="Search Next.js, Supabase, AI, Momo..."
+                autocomplete="off"
+              >
+            </label>
+
+            <label class="select-field">
+              <span class="visually-hidden">Filter by availability</span>
+              <select id="availability-filter" aria-label="Filter by availability">
+                <option value="all">All availability</option>
+                <option value="live">Live deployed (8)</option>
+                <option value="admin">Has Admin Dashboard (3)</option>
+                <option value="complex">Complex Full-Stack (5)</option>
+                <option value="public">Public GitHub repo (2)</option>
+                <option value="netlify">Netlify hosted (7)</option>
+                <option value="vercel">Vercel hosted (2)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="results-meta" id="results-meta" aria-live="polite"></p>
+
+        <div id="projects-grid" class="projects-grid"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>No matching builds</h3>
+          <p>Try clearing your search term or switching back to all categories.</p>
+          <button type="button" id="reset-filters" class="button button--secondary">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Technical Footprint</p>
+            <h2>Tools &amp; platforms used across these builds</h2>
+          </div>
+          <p class="section-desc">
+            Every technology below comes directly from the dependencies and backends shipped in the repositories above.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card">
+            <h3>Frontend &amp; Motion</h3>
+            <p>Modern component architectures with responsive layouts, interactive state, and smooth micro-interactions.</p>
+            <ul class="tag-list">
+              <li>TypeScript</li>
+              <li>React 19</li>
+              <li>Next.js 16</li>
+              <li>Vite 6 / 8</li>
+              <li>React Router v7 / v8</li>
+              <li>Tailwind CSS v4</li>
+              <li>shadcn/ui</li>
+              <li>Motion &amp; GSAP</li>
+              <li>Zustand</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <h3>Backend, Auth &amp; Data</h3>
+            <p>Full-stack persistence, relational schemas, server-side validation, and admin operational dashboards.</p>
+            <ul class="tag-list">
+              <li>Supabase</li>
+              <li>PLpgSQL</li>
+              <li>PostgreSQL</li>
+              <li>Neon Lakebase</li>
+              <li>Python / FastAPI</li>
+              <li>Express</li>
+              <li>Alembic</li>
+              <li>Zod &amp; JWT</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <h3>AI, Scraping &amp; Vertical Engines</h3>
+            <p>Generative AI integrations, automated ingestion pipelines, QR generation, and booking workflows.</p>
+            <ul class="tag-list">
+              <li>@google/genai</li>
+              <li>Playwright</li>
+              <li>Puppeteer</li>
+              <li>Cheerio</li>
+              <li>qrcode</li>
+              <li>@profitstudio/booking-engine</li>
+              <li>WhatsApp Booking Flows</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <h3>Testing &amp; Deployment</h3>
+            <p>Automated unit/backend testing and continuous Git-driven deployments across edge platforms.</p>
+            <ul class="tag-list">
+              <li>Netlify (7 active sites)</li>
+              <li>Vercel (2 deployments)</li>
+              <li>GitHub Actions / CI</li>
+              <li>Vitest</li>
+              <li>pytest</li>
+              <li>Bun &amp; npm</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section--tinted">
+      <div class="container contact-panel">
+        <div>
+          <p class="section-kicker">Get in Touch</p>
+          <h2>Want to collaborate or explore a project?</h2>
+          <p class="section-desc">
+            Reach out directly for freelance web products, custom booking/ordering platforms, or AI-enabled tooling.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <button type="button" id="copy-email" class="button button--primary" data-email="espranav.computer@gmail.com">
+            Copy espranav.computer@gmail.com
+          </button>
+          <a class="button button--secondary" href="mailto:espranav.computer@gmail.com">
+            Open Mail App
+          </a>
+          <a class="button button--ghost" href="https://github.com/espranav10" target="_blank" rel="noopener noreferrer">
+            github.com/espranav10 ↗
+          </a>
+        </div>
+        <p id="copy-status" class="copy-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built from verified Netlify (<code>espranav-computer</code>) &amp; GitHub (<code>espranav10</code>) projects.</p>
+      <p>Pranav ES · 2025–2026</p>
+    </div>
+  </footer>
+
+  <!-- MANDATORY: native modal dialog without redundant role="dialog" or aria-modal -->
+  <dialog id="project-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-surface">
+      <header class="dialog-header">
+        <div>
+          <p id="dialog-category" class="dialog-kicker"></p>
+          <h1 id="dialog-title"></h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-close" aria-label="Close project details" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </form>
+      </header>
+
+      <div id="dialog-body" class="dialog-body"></div>
+
+      <footer id="dialog-footer" class="dialog-footer"></footer>
+    </div>
+  </dialog>
+</body>
+</html>
