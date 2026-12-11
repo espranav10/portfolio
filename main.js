@@ -217,9 +217,6 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
   if (project.role) {
     metaRow.appendChild(createEl("span", "pill pill--contrib", project.role));
   }
-  if (project.isComplex) {
-    metaRow.appendChild(createEl("span", "pill pill--complex", "Complex Build"));
-  }
   if (project.hasAdmin) {
     metaRow.appendChild(createEl("span", "pill pill--admin", "Admin Dashboard"));
   }
@@ -301,17 +298,12 @@ function openProjectDialog(project) {
   els.dialogBody.appendChild(stackSec);
 
   // Metadata grid
-  const capabilities = [
-    project.isComplex ? "Complex Build" : "Focused Web App",
-    ...(project.hasAdmin ? ["Admin Dashboard"] : []),
-  ].join(" · ");
-
   const metaGrid = createEl("dl", "dialog-meta-grid");
   const metaPairs = [
     ["Repository", `${project.repoName} (${project.visibility})`],
     ["Hosting", project.host],
-    ["Architecture", capabilities],
     ["Status", project.statusNote],
+    ["Last Updated", project.updatedAt],
   ];
   for (const [dtText, ddText] of metaPairs) {
     const item = createEl("div", "dialog-meta-item");
@@ -365,7 +357,6 @@ function matchesFilters(project) {
 
   if (state.availability === "live" && !project.liveUrl) return false;
   if (state.availability === "admin" && !project.hasAdmin) return false;
-  if (state.availability === "complex" && !project.isComplex) return false;
   if (state.availability === "public" && project.visibility !== "public") return false;
   if (state.availability === "netlify" && !project.host.includes("Netlify")) return false;
   if (state.availability === "vercel" && !project.host.includes("Vercel")) return false;
