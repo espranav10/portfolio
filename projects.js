@@ -98,7 +98,7 @@ export const PROJECTS = [
   },
   {
     id: "car-menu",
-    title: "Aura Drive — Car Fleet Menu",
+    title: "Car Menu (+Admin Dashboard)",
     subtitle: "Vehicle Catalog, Trip Estimator & Admin",
     category: "booking",
     categoryLabel: "Rentals & Booking",
