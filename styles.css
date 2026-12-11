@@ -653,6 +653,14 @@ a {
     transform: translateY(-2px);
   }
 
+  .card-image {
+    transition: transform 0.22s ease;
+  }
+
+  .project-card:hover .card-image {
+    transform: scale(1.02);
+  }
+
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes card-reveal {
       from {
@@ -673,88 +681,16 @@ a {
   }
 }
 
-.card-preview {
-  display: grid;
-  min-inline-size: 0;
-  gap: 0.6rem;
-  padding: 0.8rem 0.9rem;
+.card-image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface-elevated);
-  min-block-size: 108px;
-}
-
-.preview-chrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-inline-size: 0;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.preview-dots {
-  display: inline-flex;
-  flex-shrink: 0;
-  gap: 4px;
-
-  span {
-    inline-size: 7px;
-    block-size: 7px;
-    border-radius: 50%;
-    background: var(--border-strong);
-  }
-}
-
-.preview-host {
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.preview-wireframe {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-inline-size: 0;
-  gap: 0.75rem;
-}
-
-.wireframe-bars {
-  display: grid;
-  min-inline-size: 0;
-  gap: 0.35rem;
-  flex: 1;
-}
-
-.wireframe-bar {
-  block-size: 7px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--card-accent, var(--accent)) 28%, var(--border));
-
-  &.is-short {
-    inline-size: 58%;
-  }
-  &.is-mid {
-    inline-size: 78%;
-  }
-}
-
-.wireframe-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.55rem;
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--card-accent, var(--accent));
-  background: color-mix(in srgb, var(--card-accent, var(--accent)) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 28%, transparent);
 }
 
 .project-card[data-accent="indigo"] { --card-accent: light-dark(#4338ca, #818cf8); }
@@ -1200,6 +1136,18 @@ dialog[open]:where(:not([data-closing])) {
   display: grid;
   gap: 1.15rem;
   overscroll-behavior: contain;
+}
+
+.dialog-preview-image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
 }
 
 .dialog-lead {

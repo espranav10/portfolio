@@ -1,20 +1,5 @@
 import { CATEGORIES, PROJECTS } from "./projects.js";
 
-const PREVIEW_LABELS = {
-  guides: "153+ Guides · Local Archive",
-  grading: "PDF → Rubric → Confidence",
-  "qr-menu": "QR Table Order · /admin",
-  orders: "Delivery & Kitchen POS",
-  fleet: "Self-Drive · COK / CCJ",
-  estimator: "Fleet · Estimator · Admin",
-  wellness: "Rituals · WhatsApp Book",
-  restaurant: "Menu · Location Showcase",
-  calendar: "Date-Aware Slot Booking",
-  cards: "TCG Catalog · Auctions",
-  realestate: "Property Feed · GenAI",
-  "field-guide": "QR Guide · 69 Plants · 200 Frames",
-};
-
 const state = {
   category: "all",
   availability: "all",
@@ -157,15 +142,6 @@ els.dialog.addEventListener("close", () => {
    Rendering Cards & Project Modal
    ========================================================================== */
 
-function getDisplayHost(project) {
-  if (project.liveUrl) {
-    return new URL(project.liveUrl).hostname;
-  }
-  return project.repoName.includes("/")
-    ? `github.com/${project.repoName}`
-    : `github.com/espranav10/${project.repoName}`;
-}
-
 function createEl(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -180,26 +156,14 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
   );
   article.dataset.accent = project.accent;
 
-  // 1. Visual Preview Region (.media)
-  const preview = createEl("div", "media card-preview");
-  preview.setAttribute("aria-hidden", "true");
-
-  const chrome = createEl("div", "preview-chrome");
-  const dots = createEl("span", "preview-dots");
-  dots.append(createEl("span"), createEl("span"), createEl("span"));
-  const hostSpan = createEl("span", "preview-host", getDisplayHost(project));
-  chrome.append(dots, hostSpan);
-
-  const wireframe = createEl("div", "preview-wireframe");
-  const bars = createEl("div", "wireframe-bars");
-  bars.append(
-    createEl("span", "wireframe-bar"),
-    createEl("span", "wireframe-bar is-mid"),
-    createEl("span", "wireframe-bar is-short")
-  );
-  const badge = createEl("span", "wireframe-badge", PREVIEW_LABELS[project.previewType] ?? project.categoryLabel);
-  wireframe.append(bars, badge);
-  preview.append(chrome, wireframe);
+  // 1. Visual Preview Region (<img class="card-image">)
+  const preview = createEl("img", "card-image");
+  preview.src = project.image;
+  preview.alt = project.imageAlt ?? `${project.title} preview`;
+  preview.width = 1280;
+  preview.height = 800;
+  preview.decoding = "async";
+  preview.loading = featured ? "eager" : "lazy";
 
   // 2. Header Region (<header>)
   const header = createEl("header", "card-header");
@@ -273,6 +237,14 @@ function openProjectDialog(project) {
   els.dialogTitle.textContent = project.title;
 
   els.dialogBody.replaceChildren();
+
+  const previewImg = createEl("img", "dialog-preview-image");
+  previewImg.src = project.image;
+  previewImg.alt = project.imageAlt ?? `${project.title} preview`;
+  previewImg.width = 1280;
+  previewImg.height = 800;
+  previewImg.decoding = "async";
+  els.dialogBody.appendChild(previewImg);
 
   const lead = createEl("p", "dialog-lead", project.summary);
   els.dialogBody.appendChild(lead);

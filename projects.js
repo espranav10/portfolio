@@ -25,6 +25,8 @@ export const PROJECTS = [
     siteSlug: "cograde-one",
     accent: "emerald",
     previewType: "grading",
+    image: "./assets/previews/cograde.png",
+    imageAlt: "Screenshot of CoGrade AI-assisted answer sheet grading platform",
     summary:
       "Full-stack AI grading system that ingests exam question papers and student answer sheets, detects roll numbers, generates approval-gated rubrics, and runs batch concept grading with confidence scores.",
     whatIBuilt: [
@@ -52,6 +54,8 @@ export const PROJECTS = [
     siteSlug: "interactive-restaurant-qr-ordering",
     accent: "amber",
     previewType: "qr-menu",
+    image: "./assets/previews/momo-buggy-qr.png",
+    imageAlt: "Screenshot of Momo Buggy interactive restaurant QR table ordering website",
     summary:
       "Public, pinned Next.js 16 restaurant platform built for Momo Buggy Chelakkara featuring table-specific QR ordering, animated dish showcase, allergen filters, and an /admin kitchen panel.",
     whatIBuilt: [
@@ -80,6 +84,8 @@ export const PROJECTS = [
     siteSlug: "pranavsrentacar",
     accent: "cyan",
     previewType: "fleet",
+    image: "./assets/previews/pranavs-rent-a-car.png",
+    imageAlt: "Screenshot of Pranav's Rent A Car self-drive and chauffeur fleet platform",
     summary:
       "Production rental fleet web app serving Guruvayur, Thrissur, and COK/CCJ airport handovers with Supabase-backed vehicle listings and instant WhatsApp booking.",
     whatIBuilt: [
@@ -107,6 +113,8 @@ export const PROJECTS = [
     siteSlug: "pranavs-car-menu",
     accent: "cyan",
     previewType: "estimator",
+    image: "./assets/previews/car-menu.png",
+    imageAlt: "Screenshot of Aura Drive car fleet menu and trip cost estimator",
     summary:
       "Interactive vehicle selection menu with transmission, fuel, and category filtering, trip cost estimation, WhatsApp booking handoff, and an admin dashboard for managing fleet listings.",
     whatIBuilt: [
@@ -134,6 +142,8 @@ export const PROJECTS = [
     siteSlug: "massage-wellness-studio-whatsapbook",
     accent: "sage",
     previewType: "wellness",
+    image: "./assets/previews/wellness-whatsapp-booking.png",
+    imageAlt: "Screenshot of Massage & Wellness Studio Thrissur treatment menu and WhatsApp booking page",
     summary:
       "Localized massage and wellness studio platform in Thrissur featuring treatment menus, studio ritual sections, FAQ, WhatsApp/phone booking flow, and an /admin/ owner dashboard.",
     whatIBuilt: [
@@ -160,6 +170,8 @@ export const PROJECTS = [
     siteSlug: "lemarin",
     accent: "indigo",
     previewType: "calendar",
+    image: "./assets/previews/lemarin.png",
+    imageAlt: "Screenshot of LeMarin pet grooming studio appointment scheduling web app",
     summary:
       "Appointment scheduling and service booking web app for a pet grooming studio using date-fns scheduling utilities and Supabase persistence.",
     whatIBuilt: [
@@ -187,6 +199,8 @@ export const PROJECTS = [
     siteSlug: "thanal",
     accent: "emerald",
     previewType: "field-guide",
+    image: "./assets/previews/thanal.png",
+    imageAlt: "Screenshot of Thanal KAADU interactive field guide to Kerala's plants and butterflies",
     summary:
       "Contributed to an interactive digital biodiversity guide (KAADU) for Kerala's flora and butterflies, cataloguing 69 plant species and 3 butterfly species with QR code scanning and a 200-frame tree-growth animation.",
     whatIBuilt: [
@@ -214,6 +228,8 @@ export const PROJECTS = [
     siteSlug: "real-estate-listing-pranav",
     accent: "emerald",
     previewType: "realestate",
+    image: "./assets/previews/real-estate-listing.png",
+    imageAlt: "Screenshot of Real Estate Listings property browser for sale and rent",
     summary:
       "Real estate catalog for browsing residential, villa, commercial, and land listings for sale or rent with multi-criteria filtering, direct inquiries, and staff sign-in.",
     whatIBuilt: [
