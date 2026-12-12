@@ -48,7 +48,7 @@ export const PROJECTS = [
     updatedAt: "Dec 7, 2026",
     repoName: "Interactive-Restaurant-Website-QR-TableOrdering",
     repoUrl: "https://github.com/espranav10/Interactive-Restaurant-Website-QR-TableOrdering",
-    visibility: "public",
+    visibility: "private",
     liveUrl: "https://interactive-restaurant-qr-ordering.netlify.app/",
     adminUrl: "https://interactive-restaurant-qr-ordering.netlify.app/admin",
     host: "Netlify",
@@ -58,14 +58,14 @@ export const PROJECTS = [
     image: "./assets/previews/momo-buggy-qr.png",
     imageAlt: "Screenshot of Momo Buggy interactive restaurant QR table ordering website",
     summary:
-      "Public, pinned Next.js 16 restaurant platform built for Momo Buggy Chelakkara featuring table-specific QR ordering, animated dish showcase, allergen filters, and an /admin kitchen panel.",
+      "Next.js 16 restaurant platform built for Momo Buggy Chelakkara featuring table-specific QR ordering, animated dish showcase, allergen filters, and an /admin kitchen panel.",
     whatIBuilt: [
       "Customized a Next.js 16 + Supabase restaurant system with dine-in QR code table ordering (qrcode) and live menu categories.",
       "Designed animated dish showcases using GSAP and Motion alongside shadcn/ui and Tailwind CSS v4.",
       "Included schema-validated workflows with Zod, PLpgSQL database policies, Vitest unit tests, and an /admin dashboard.",
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PLpgSQL", "Tailwind CSS v4", "shadcn/ui", "GSAP", "Motion", "Vitest"],
-    statusNote: "Public GitHub Repo · Live on Netlify",
+    statusNote: "Live on Netlify",
   },
   {
     id: "pranavs-rent-a-car",
