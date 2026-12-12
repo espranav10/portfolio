@@ -166,6 +166,8 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
   }
   if (project.visibility === "public") {
     metaRow.appendChild(createEl("span", "pill pill--public", "Public Repo"));
+  } else {
+    metaRow.appendChild(createEl("span", "pill pill--private", "Private Source"));
   }
   if (project.role) {
     metaRow.appendChild(createEl("span", "pill pill--contrib", project.role));
@@ -213,13 +215,14 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
     footer.appendChild(adminLink);
   }
 
-  const repoLabel = project.visibility === "public" ? "GitHub ↗" : "Repo (Private) ↗";
-  const repoLink = createEl("a", "button button--ghost button--sm", repoLabel);
-  repoLink.href = project.repoUrl;
-  repoLink.target = "_blank";
-  repoLink.rel = "noopener noreferrer";
-  repoLink.setAttribute("aria-label", `Open GitHub repository for ${project.title}`);
-  footer.appendChild(repoLink);
+  if (project.visibility === "public") {
+    const repoLink = createEl("a", "button button--ghost button--sm", "GitHub ↗");
+    repoLink.href = project.repoUrl;
+    repoLink.target = "_blank";
+    repoLink.rel = "noopener noreferrer";
+    repoLink.setAttribute("aria-label", `Open GitHub repository for ${project.title}`);
+    footer.appendChild(repoLink);
+  }
 
   const inspectBtn = createEl("button", "button button--secondary button--sm inspect-btn", "Inspect Build");
   inspectBtn.type = "button";
@@ -269,8 +272,12 @@ function openProjectDialog(project) {
 
   // Metadata grid
   const metaGrid = createEl("dl", "dialog-meta-grid");
+  const sourceValue =
+    project.visibility === "public"
+      ? `${project.repoName} (public)`
+      : "Private (walkthrough on request)";
   const metaPairs = [
-    ["Repository", `${project.repoName} (${project.visibility})`],
+    ["Source Code", sourceValue],
     ["Hosting", project.host],
     ["Status", project.statusNote],
     ["Last Updated", project.updatedAt],
@@ -305,15 +312,13 @@ function openProjectDialog(project) {
     altBtn.rel = "noopener noreferrer";
     els.dialogFooter.appendChild(altBtn);
   }
-  const ghBtn = createEl(
-    "a",
-    "button button--ghost",
-    project.visibility === "public" ? "View Public Repo ↗" : "Open GitHub Repo ↗"
-  );
-  ghBtn.href = project.repoUrl;
-  ghBtn.target = "_blank";
-  ghBtn.rel = "noopener noreferrer";
-  els.dialogFooter.appendChild(ghBtn);
+  if (project.visibility === "public") {
+    const ghBtn = createEl("a", "button button--ghost", "View Public Repo ↗");
+    ghBtn.href = project.repoUrl;
+    ghBtn.target = "_blank";
+    ghBtn.rel = "noopener noreferrer";
+    els.dialogFooter.appendChild(ghBtn);
+  }
 
   const closeBtn = createEl("button", "button button--secondary", "Close");
   closeBtn.type = "button";

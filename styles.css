@@ -734,6 +734,11 @@ a {
   border-color: color-mix(in srgb, light-dark(#0369a1, #38bdf8) 35%, transparent);
 }
 
+.pill--private {
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
 .pill--contrib {
   color: light-dark(#6d28d9, #c4b5fd);
   border-color: color-mix(in srgb, light-dark(#6d28d9, #c4b5fd) 35%, transparent);
