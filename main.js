@@ -30,36 +30,25 @@ const els = {
    ========================================================================== */
 
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
-
-function getSystemScheme() {
-  return darkMedia.matches ? "dark" : "light";
-}
 
 function getRenderedScheme() {
-  const current = colorSchemeMeta.content;
-  if (current === "light" || current === "dark") return current;
-  return getSystemScheme();
+  return colorSchemeMeta.content === "dark" ? "dark" : "light";
 }
 
 function applyScheme(value) {
-  colorSchemeMeta.content = value === "light" || value === "dark" ? value : "light dark";
+  colorSchemeMeta.content = value === "dark" ? "dark" : "light";
 }
 
 els.themeToggle.addEventListener("click", () => {
   const target = getRenderedScheme() === "dark" ? "light" : "dark";
-  const system = getSystemScheme();
   try {
-    if (target === system) {
+    if (target === "light") {
       localStorage.removeItem("color-scheme");
-      applyScheme("light dark");
     } else {
-      localStorage.setItem("color-scheme", target);
-      applyScheme(target);
+      localStorage.setItem("color-scheme", "dark");
     }
-  } catch {
-    applyScheme(target === system ? "light dark" : target);
-  }
+  } catch {}
+  applyScheme(target);
 });
 
 window.addEventListener("storage", (event) => {

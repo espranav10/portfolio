@@ -3,13 +3,10 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
-  }
-  &:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
   }
 
   /* Light & Dark Token Pairs */
@@ -59,7 +56,7 @@
   --scrollbar-track: var(--scrollbar-track-light);
   --scrollbar-thumb: var(--scrollbar-thumb-light);
 
-  @media (prefers-color-scheme: dark) {
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
     --bg: var(--bg-dark);
     --bg-tinted: var(--bg-tinted-dark);
     --surface: var(--surface-dark);
@@ -300,23 +297,10 @@ a {
   }
 }
 
-/* CSS-driven icon & accessible label state matching dark-mode-toggle */
+/* CSS-driven icon & accessible label state (light default, dark secondary) */
 .theme-icon--to-light,
 .theme-label-to-light {
   display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    .theme-icon--to-dark,
-    .theme-label-to-dark {
-      display: none;
-    }
-    .theme-icon--to-light,
-    .theme-label-to-light {
-      display: block;
-    }
-  }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
