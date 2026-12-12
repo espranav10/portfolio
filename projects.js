@@ -14,6 +14,7 @@ export const PROJECTS = [
     subtitle: "AI-Assisted Answer Sheet Grading Platform",
     category: "ai",
     categoryLabel: "AI & EdTech",
+    role: "Contributor",
     featured: false,
     hasAdmin: false,
     updatedAt: "Nov 18, 2026",
@@ -28,14 +29,14 @@ export const PROJECTS = [
     image: "./assets/previews/cograde.png",
     imageAlt: "Screenshot of CoGrade AI-assisted answer sheet grading platform",
     summary:
-      "Full-stack AI grading system that ingests exam question papers and student answer sheets, detects roll numbers, generates approval-gated rubrics, and runs batch concept grading with confidence scores.",
+      "Contributed to an AI-assisted grading platform that ingests exam question papers and student answer sheets, detects roll numbers, generates approval-gated rubrics, and runs batch concept grading with confidence scores.",
     whatIBuilt: [
-      "Engineered a FastAPI + PostgreSQL (Neon Lakebase) backend with Alembic migrations, JWT auth, and pytest coverage.",
-      "Implemented question-paper PDF ingestion, automated roll-number detection, and structured rubric generation.",
-      "Built a React/TypeScript frontend supporting rubric review/approval and confidence-scored batch grading.",
+      "Contributed to the FastAPI + PostgreSQL (Neon Lakebase) backend with Alembic migrations, JWT auth, and pytest coverage.",
+      "Worked on question-paper PDF ingestion, roll-number detection, and structured rubric workflows.",
+      "Contributed to the Next.js / React / TypeScript frontend supporting rubric review/approval and confidence-scored batch grading.",
     ],
     stack: ["Python", "FastAPI", "PostgreSQL", "Neon Lakebase", "React", "TypeScript", "Alembic", "pytest"],
-    statusNote: "Live on Vercel",
+    statusNote: "Live on Vercel · Contributor",
   },
   {
     id: "momo-buggy-qr",
