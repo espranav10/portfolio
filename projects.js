@@ -28,6 +28,8 @@ export const PROJECTS = [
     previewType: "grading",
     image: "./assets/previews/cograde.png",
     imageAlt: "Screenshot of CoGrade AI-assisted answer sheet grading platform",
+    ctaText: "Try Grading App ↗",
+    cardHook: "Upload exam papers and answer scripts for AI rubric generation and confidence-scored batch grading.",
     summary:
       "Contributed to an AI-assisted grading platform that ingests exam question papers and student answer sheets, detects roll numbers, generates approval-gated rubrics, and runs batch concept grading with confidence scores.",
     whatIBuilt: [
@@ -58,6 +60,8 @@ export const PROJECTS = [
     previewType: "qr-menu",
     image: "./assets/previews/momo-buggy-qr.png",
     imageAlt: "Screenshot of Momo Buggy interactive restaurant QR table ordering website",
+    ctaText: "Try QR Menu ↗",
+    cardHook: "Scan-to-order dine-in menu with animated dish cards, allergen filters, and a live /admin kitchen board.",
     summary:
       "Next.js 16 restaurant platform built for Momo Buggy Chelakkara featuring table-specific QR ordering, animated dish showcase, allergen filters, and an /admin kitchen panel.",
     whatIBuilt: [
@@ -88,6 +92,8 @@ export const PROJECTS = [
     previewType: "fleet",
     image: "./assets/previews/pranavs-rent-a-car.png",
     imageAlt: "Screenshot of Pranav's Rent A Car self-drive and chauffeur fleet platform",
+    ctaText: "Browse Fleet ↗",
+    cardHook: "Live self-drive and chauffeur car fleet for Guruvayur, Thrissur & Kochi airport with WhatsApp booking.",
     summary:
       "Production rental fleet web app serving Guruvayur, Thrissur, and COK/CCJ airport handovers with Supabase-backed vehicle listings and instant WhatsApp booking.",
     whatIBuilt: [
@@ -118,6 +124,8 @@ export const PROJECTS = [
     previewType: "estimator",
     image: "./assets/previews/car-menu.png",
     imageAlt: "Screenshot of Aura Drive car fleet menu and trip cost estimator",
+    ctaText: "Open Car Menu ↗",
+    cardHook: "Filter vehicles by fuel and transmission, estimate trip costs, and manage fleet pricing in #admin.",
     summary:
       "Interactive vehicle selection menu with transmission, fuel, and category filtering, trip cost estimation, WhatsApp booking handoff, and an admin dashboard for managing fleet listings.",
     whatIBuilt: [
@@ -148,6 +156,8 @@ export const PROJECTS = [
     previewType: "wellness",
     image: "./assets/previews/wellness-whatsapp-booking.png",
     imageAlt: "Screenshot of Massage & Wellness Studio Thrissur treatment menu and WhatsApp booking page",
+    ctaText: "Try Booking Flow ↗",
+    cardHook: "Treatment catalog and direct WhatsApp appointment booking paired with an /admin/ staff dashboard.",
     summary:
       "Localized massage and wellness studio platform in Thrissur featuring treatment menus, studio ritual sections, FAQ, WhatsApp/phone booking flow, and an /admin/ owner dashboard.",
     whatIBuilt: [
@@ -176,6 +186,8 @@ export const PROJECTS = [
     previewType: "calendar",
     image: "./assets/previews/lemarin.png",
     imageAlt: "Screenshot of LeMarin pet grooming studio appointment scheduling web app",
+    ctaText: "Try Pet Booking ↗",
+    cardHook: "Date-aware pet grooming appointment scheduler built with React Router, date-fns, and Supabase.",
     summary:
       "Appointment scheduling and service booking web app for a pet grooming studio using date-fns scheduling utilities and Supabase persistence.",
     whatIBuilt: [
@@ -205,6 +217,8 @@ export const PROJECTS = [
     previewType: "field-guide",
     image: "./assets/previews/thanal.png",
     imageAlt: "Screenshot of Thanal KAADU interactive field guide to Kerala's plants and butterflies",
+    ctaText: "Explore Field Guide ↗",
+    cardHook: "Interactive guide to 69 Kerala plants and 3 butterflies with in-browser QR scanning and 200 animation frames.",
     summary:
       "Contributed to an interactive digital biodiversity guide (KAADU) for Kerala's flora and butterflies, cataloguing 69 plant species and 3 butterfly species with QR code scanning and a 200-frame tree-growth animation.",
     whatIBuilt: [
@@ -235,6 +249,8 @@ export const PROJECTS = [
     previewType: "realestate",
     image: "./assets/previews/real-estate-listing.png",
     imageAlt: "Screenshot of Real Estate Listings web app showing live property cards and search filters",
+    ctaText: "Browse Listings ↗",
+    cardHook: "Searchable For Sale & For Rent property catalog with price/bedroom filters and a Staff Sign In (/admin) portal.",
     summary:
       "Real estate catalog for browsing residential, commercial, villa, and land listings for sale or rent with multi-criteria filtering, property detail pages, and a Staff Sign In (/admin) portal.",
     whatIBuilt: [

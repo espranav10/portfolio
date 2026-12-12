@@ -157,40 +157,43 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
   // 2. Header Region (<header>)
   const header = createEl("header", "card-header");
   const metaRow = createEl("div", "card-meta-row");
-  const catPill = createEl("span", "pill", project.categoryLabel);
-  metaRow.appendChild(catPill);
 
   if (project.liveUrl) {
-    const livePill = createEl("span", "pill pill--live", `Live · ${project.host}`);
-    metaRow.appendChild(livePill);
-  }
-  if (project.visibility === "public") {
-    metaRow.appendChild(createEl("span", "pill pill--public", "Public Repo"));
-  } else {
-    metaRow.appendChild(createEl("span", "pill pill--private", "Private Source"));
-  }
-  if (project.role) {
-    metaRow.appendChild(createEl("span", "pill pill--contrib", project.role));
+    metaRow.appendChild(createEl("span", "pill pill--live", `Live · ${project.host}`));
   }
   if (project.hasAdmin) {
     metaRow.appendChild(createEl("span", "pill pill--admin", "Admin Dashboard"));
   }
+  if (project.role) {
+    metaRow.appendChild(createEl("span", "pill pill--contrib", project.role));
+  }
 
-  const title = createEl("h3", "card-title", project.title);
+  const title = createEl("h3", "card-title");
+  if (project.liveUrl) {
+    const titleLink = createEl("a", "card-link", project.title);
+    titleLink.href = project.liveUrl;
+    titleLink.target = "_blank";
+    titleLink.rel = "noopener noreferrer";
+    titleLink.setAttribute("aria-label", `${project.title} — open live app in new tab`);
+    title.appendChild(titleLink);
+  } else {
+    title.textContent = project.title;
+  }
   const subtitle = createEl("p", "card-subtitle", project.subtitle);
   header.append(metaRow, title, subtitle);
 
   // 3. Content Region (<div>)
   const body = createEl("div", "card-body");
-  body.appendChild(createEl("p", "card-summary", project.summary));
+  body.appendChild(createEl("p", "card-summary", project.cardHook ?? project.summary));
 
   const stackList = createEl("ul", "tag-list");
   stackList.setAttribute("aria-label", "Technologies used");
-  for (const tech of project.stack.slice(0, featured ? 6 : 4)) {
+  const maxTags = featured ? 4 : 3;
+  for (const tech of project.stack.slice(0, maxTags)) {
     stackList.appendChild(createEl("li", "", tech));
   }
-  if (project.stack.length > (featured ? 6 : 4)) {
-    stackList.appendChild(createEl("li", "", `+${project.stack.length - (featured ? 6 : 4)}`));
+  if (project.stack.length > maxTags) {
+    stackList.appendChild(createEl("li", "", `+${project.stack.length - maxTags}`));
   }
   body.appendChild(stackList);
 
@@ -198,11 +201,11 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
   const footer = createEl("footer", "card-footer");
 
   if (project.liveUrl) {
-    const liveLink = createEl("a", "button button--primary button--sm", "Live Site ↗");
+    const liveLink = createEl("a", "button button--primary button--sm", project.ctaText ?? "Open Live App ↗");
     liveLink.href = project.liveUrl;
     liveLink.target = "_blank";
     liveLink.rel = "noopener noreferrer";
-    liveLink.setAttribute("aria-label", `Open live site for ${project.title}`);
+    liveLink.setAttribute("aria-label", `${project.ctaText ?? "Open live site"} for ${project.title}`);
     footer.appendChild(liveLink);
   }
 
@@ -224,7 +227,7 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
     footer.appendChild(repoLink);
   }
 
-  const inspectBtn = createEl("button", "button button--secondary button--sm inspect-btn", "Inspect Build");
+  const inspectBtn = createEl("button", "button button--secondary button--sm inspect-btn", "Case Study");
   inspectBtn.type = "button";
   inspectBtn.addEventListener("click", () => openProjectDialog(project));
   footer.appendChild(inspectBtn);
