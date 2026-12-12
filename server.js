@@ -20,12 +20,29 @@ app.use((req, res, next) => {
   if (BLOCKED_PATHS.has(req.path) || req.path.startsWith("/node_modules")) {
     return res.status(404).end();
   }
+  if (req.path === "/favicon.ico") {
+    return res.status(204).end();
+  }
   next();
 });
 
-app.use(express.static(__dirname, { dotfiles: "deny" }));
+app.use(
+  express.static(__dirname, {
+    dotfiles: "deny",
+    setHeaders(res, filePath) {
+      if (/\.(html|js|css)$/.test(filePath)) {
+        res.setHeader("Cache-Control", "no-cache");
+      }
+    },
+  })
+);
 
 app.use((req, res) => {
+  const hasFileExtension = path.extname(req.path) !== "";
+  if (hasFileExtension || req.path.startsWith("/assets/")) {
+    return res.status(404).send("Not Found");
+  }
+  res.setHeader("Cache-Control", "no-cache");
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
