@@ -731,7 +731,7 @@ a {
   }
 }
 
-.project-card:hover .button--primary {
+.project-card:hover:not(:has(.inspect-btn:hover, .inspect-btn:focus-visible)) .button--primary {
   filter: brightness(1.08);
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent),
@@ -739,6 +739,27 @@ a {
 
   @media (prefers-reduced-motion: no-preference) {
     transform: translateY(-1px);
+  }
+}
+
+.project-card:has(.inspect-btn:hover, .inspect-btn:focus-visible) {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+
+  .card-summary {
+    color: var(--text);
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .tag-list li {
+    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    background: var(--accent-soft);
+  }
+
+  .inspect-btn {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 }
 
@@ -875,9 +896,12 @@ a {
 }
 
 .card-summary {
-  margin: 0;
+  margin: -0.4rem -0.55rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
   font-size: 0.92rem;
   color: var(--text-muted);
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tag-list {

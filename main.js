@@ -123,7 +123,59 @@ els.dialog.addEventListener("cancel", (event) => {
   closeProjectDialog();
 });
 
+let dialogScrollRaf = 0;
+let dialogScrollTimer = 0;
+
+function cancelDialogAutoScroll() {
+  if (dialogScrollTimer) {
+    clearTimeout(dialogScrollTimer);
+    dialogScrollTimer = 0;
+  }
+  if (dialogScrollRaf) {
+    cancelAnimationFrame(dialogScrollRaf);
+    dialogScrollRaf = 0;
+  }
+}
+
+function startDialogAutoScroll() {
+  cancelDialogAutoScroll();
+  const body = els.dialogBody;
+  body.scrollTop = 0;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  dialogScrollTimer = setTimeout(() => {
+    const maxScroll = body.scrollHeight - body.clientHeight;
+    if (maxScroll <= 0 || !els.dialog.open) return;
+
+    const duration = 2000;
+    const startTime = performance.now();
+    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const step = (now) => {
+      if (!els.dialog.open) {
+        dialogScrollRaf = 0;
+        return;
+      }
+      const progress = Math.min(1, (now - startTime) / duration);
+      body.scrollTop = maxScroll * easeInOut(progress);
+      if (progress < 1) {
+        dialogScrollRaf = requestAnimationFrame(step);
+      } else {
+        dialogScrollRaf = 0;
+      }
+    };
+
+    dialogScrollRaf = requestAnimationFrame(step);
+  }, 260);
+}
+
+for (const evt of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+  els.dialogBody.addEventListener(evt, cancelDialogAutoScroll, { passive: true });
+}
+
 els.dialog.addEventListener("close", () => {
+  cancelDialogAutoScroll();
   els.dialog.returnValue = "";
 });
 
@@ -329,6 +381,7 @@ function openProjectDialog(project) {
   els.dialogFooter.appendChild(closeBtn);
 
   els.dialog.showModal();
+  startDialogAutoScroll();
 }
 
 /* ==========================================================================
