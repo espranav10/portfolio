@@ -233,9 +233,9 @@ export const PROJECTS = [
     accent: "emerald",
     previewType: "realestate",
     image: "./assets/previews/real-estate-listing.png",
-    imageAlt: "Screenshot of Real Estate Listings property browser for sale and rent",
+    imageAlt: "Screenshot of Real Estate Listings web app showing live property cards and search filters",
     summary:
-      "Real estate catalog for browsing residential, villa, commercial, and land listings for sale or rent with multi-criteria filtering, direct inquiries, and staff sign-in.",
+      "Real estate catalog for browsing residential, commercial, villa, and land listings for sale or rent with multi-criteria filtering, property detail pages, and a Staff Sign In (/admin) portal.",
     whatIBuilt: [
       "Built a React 19 + Vite 8 + Tailwind CSS v4 property browser supporting For Sale and For Rent catalogs.",
       "Implemented filtering by property type (House, Apartment, Villa, Commercial, Land), city, price range, bedroom count, and sort order.",
