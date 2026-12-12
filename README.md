@@ -1,5 +1,7 @@
 # Pranav ES — Portfolio
 
+**Live Site:** [https://pranav-es.cv/](https://pranav-es.cv/)
+
 Interactive developer portfolio showcasing live web applications, AI-assisted tools, QR restaurant ordering systems, fleet rental platforms, and open-source contributions built with **React**, **Next.js**, **TypeScript**, **Python / FastAPI**, and **Supabase / PostgreSQL**.
 
 ## Local Preview
