@@ -201,11 +201,11 @@ function renderCard(project, { featured = false, animateReveal = true } = {}) {
   const footer = createEl("footer", "card-footer");
 
   if (project.liveUrl) {
-    const liveLink = createEl("a", "button button--primary button--sm", project.ctaText ?? "Open Live App ↗");
+    const liveLink = createEl("a", "button button--primary button--sm", "Live Preview ↗");
     liveLink.href = project.liveUrl;
     liveLink.target = "_blank";
     liveLink.rel = "noopener noreferrer";
-    liveLink.setAttribute("aria-label", `${project.ctaText ?? "Open live site"} for ${project.title}`);
+    liveLink.setAttribute("aria-label", `Live Preview for ${project.title}`);
     footer.appendChild(liveLink);
   }
 
@@ -295,7 +295,7 @@ function openProjectDialog(project) {
   // Footer links
   els.dialogFooter.replaceChildren();
   if (project.liveUrl) {
-    const liveBtn = createEl("a", "button button--primary", "Open Live Site ↗");
+    const liveBtn = createEl("a", "button button--primary", "Live Preview ↗");
     liveBtn.href = project.liveUrl;
     liveBtn.target = "_blank";
     liveBtn.rel = "noopener noreferrer";
