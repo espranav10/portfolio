@@ -312,7 +312,7 @@ export const PROJECTS = [
     siteSlug: "online-store-and-admin-dashboard",
     accent: "amber",
     previewType: "cards",
-    image: "./assets/previews/ajwa-perfumes.png",
+    image: "./assets/previews/ajwa-perfumes.jpg?v=20261213",
     imageAlt: "Screenshot of Ajwa Perfumes online storefront and category catalog",
     ctaText: "Explore Store ↗",
     cardHook: "Next.js 16 e-commerce storefront for perfumes, attars, and lifestyle goods with WhatsApp checkout and /admin.",
