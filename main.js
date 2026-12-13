@@ -1,4 +1,4 @@
-import { CATEGORIES, PROJECTS } from "./projects.js";
+import { CATEGORIES, PROJECTS } from "./projects.js?v=20261213";
 
 const state = {
   category: "all",
